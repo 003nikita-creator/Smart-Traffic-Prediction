@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Traffic Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            color: #1565c0;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #1565c0;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Smart Traffic Prediction</h1>
+
+    <p>AI Based Traffic Prediction System</p>
+
+    <form action="/predict" method="POST">
+
+        <input type="number" name="hour"
+        placeholder="Enter Hour (0-23)" min="0" max="23" required>
+
+        <input type="number" name="day"
+        placeholder="Enter Day (1-7)" min="1" max="7" required>
+
+        <input type="number" name="vehicle_count"
+        placeholder="Enter Vehicle Count" min="0" required>
+
+        <input type="number" name="average_speed"
+        placeholder="Enter Average Speed" min="0" required>
+
+        <button type="submit">Predict Traffic</button>
+
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Traffic Level: {{ prediction }}</h2>
+        <p>{{ message }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
